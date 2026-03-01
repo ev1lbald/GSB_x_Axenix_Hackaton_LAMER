@@ -64,12 +64,10 @@
 
 ## Структура проекта
 
-*   `app.py` — Интерфейс на Gradio и логика взаимодействия с пользователем.
-*   `agent.py` — Определение ИИ-агентов (планировщика и исполнителя).
-*   `tools.py` — Набор инструментов для агента (поиск картинок, создание спец. слайдов).
-*   `pptx_helpers.py` — Вспомогательные функции для работы с библиотекой `python-pptx`.
-*   `config.py` — Загрузка и управление конфигурацией из `.env`.
-*   `template.pptx` — Шаблон презентации, на основе которого создаются новые файлы.
+*   `templates/` — Collection of PowerPoint templates. `Default.pptx` is used by default.
+*   `app.py` — Gradio interface with template selection and custom upload.
+*   `agent.py` — AI agents for planning and generation, now supporting dynamic template selection.
+*   `pptx_helpers.py` — Helper functions for `python-pptx`, updated to support custom templates.
 
 ## Как использовать
 

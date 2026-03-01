@@ -13,11 +13,17 @@ from pptx.enum.chart import XL_CHART_TYPE
 from ddgs import DDGS
 
 
+CURRENT_TEMPLATE = "templates/Default.pptx"
+
+def set_template(template_path: str):
+    global CURRENT_TEMPLATE
+    CURRENT_TEMPLATE = template_path
+
 def create_presentation() -> Presentation:
     """
-    Initializes and returns a new PowerPoint Presentation object.
+    Initializes and returns a new PowerPoint Presentation object from the current template.
     """
-    return Presentation('template.pptx')
+    return Presentation(CURRENT_TEMPLATE)
 
 
 def add_title_slide(prs: Presentation, title: str, subtitle: str = "") -> None:
@@ -111,7 +117,10 @@ def add_image_slide(prs, title: str, image_search: str) -> None:
     # Finally, add the image to the slide (if we successfully found one)
     if valid_image_stream:
         try:
-            slide.shapes.add_picture(valid_image_stream, Inches(1), Inches(2), width=Inches(8))
+            slide_width = prs.slide_width
+            slide_height = prs.slide_height
+
+            slide.shapes.add_picture(valid_image_stream, Inches(1), Inches(2), width=slide_width//1.5, height=slide_height//1.5)
             print(f"Успешно добавлено изображение для: {title}")
         except Exception as e:
             print(f"Ошибка python-pptx при добавлении {title}: {e}")

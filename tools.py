@@ -1,5 +1,41 @@
 from smolagents import tool
 from ddgs import DDGS
+import time
+
+
+@tool
+def web_search(query: str) -> str:
+    """
+    Performs a web search to retrieve real-time information, facts, and detailed descriptions.
+    USE THIS TOOL when the user asks about current events, specific facts outside your
+    knowledge cutoff, or when high precision is required for names, dates, and histories.
+
+    Args:
+        query: A specific search string. For better results, use keywords
+               (e.g., 'history of coulibiac dish') rather than long questions.
+    """
+    print(f"🌐 Агент ищет в интернете: {query}")
+
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            with DDGS() as ddgs:
+                results = ddgs.text(query, region="ru-ru", safesearch="off", max_results=5) # Increased to 5 for better context
+
+                if not results:
+                    return f"Search for '{query}' returned no results."
+
+                # Formatting results with titles for better Agent comprehension
+                found_text = "\n\n".join([f"SOURCE: {r['title']}\nCONTENT: {r['body']}" for r in results])
+                print(f"✅ Успешно найдено (попытка {attempt + 1})")
+                return found_text
+
+        except Exception as e:
+            print(f"⚠️ Ошибка поиска ({attempt + 1}/{max_retries}): {e}")
+            if attempt < max_retries - 1:
+                time.sleep(2)
+            else:
+                return f"Error connecting to the internet after {max_retries} attempts: {e}"
 
 @tool
 def add_designer_slide(title: str, content_points: list[str]) -> str:
